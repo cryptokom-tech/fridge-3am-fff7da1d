@@ -239,8 +239,8 @@ def scene_a2():
     # two sleeping eggs, clear of the milk
     egg(cv, 170, 640, 0.9, asleep=True)
     egg(cv, 280, 640, 0.9, asleep=True)
-    # flashlight beam
-    cv.poly([(560, 560), (940, 470), (940, 640)], (255, 226, 140))
+    # flashlight beam (widened so the caught cake sits fully in the spotlight)
+    cv.poly([(560, 560), (940, 450), (940, 660)], (255, 226, 140))
     cv.glow(760, 555, 220, (255, 226, 140), 0.35)
     # milk carton standing guard
     milk_carton(cv, 430, 560, 1.15)
@@ -254,13 +254,14 @@ def scene_a2():
     # flashlight
     cv.rrect(520, 560, 580, 600, 8, (60, 66, 80))
     cv.circle(580, 580, 16, (255, 240, 170))
-    # cake slice caught mid-sneak: eyes looking back at the milk, "o" mouth
+    # cake slice caught mid-sneak: bigger eyes looking back at the milk,
+    # round "o" mouth, sweat drop — readable at thumbnail size
     cake_slice(cv, 830, 620, 0.95)
-    eyes(cv, 838, 596, 24, r=9, look=(-10, -2))
-    cv.circle(838, 636, 10, (30, 34, 44))  # round "o" mouth, below cream line
-    cv.circle(838, 636, 4, (244, 196, 205))
+    eyes(cv, 838, 596, 24, r=11, look=(-10, -2))
+    cv.circle(838, 636, 13, (30, 34, 44))
+    cv.circle(838, 636, 5, (244, 196, 205))
     # sweat drop
-    cv.ellipse(880, 560, 9, 13, (190, 225, 245))
+    cv.ellipse(880, 560, 11, 16, (190, 225, 245))
     legs(cv, 830, 690, spread=30, length=46)
     return cv
 
